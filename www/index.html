@@ -57,6 +57,7 @@
   .anahtar.acik { background: #5a45e8; } .anahtar.acik::after { left: 27px; }
   select { font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 10px; border: 2px solid #ddd3ff; background: #fff; color: #2a2450; }
   #bildirim { position: fixed; top: calc(var(--ust) + 70px); left: 50%; transform: translateX(-50%); background: #fff; color: #5a45e8; font-weight: 800; padding: 10px 18px; border-radius: 14px; z-index: 20; opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; }
+  .zor { display: inline-block; vertical-align: middle; margin-left: 6px; background: #d62839; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .5px; border-radius: 8px; padding: 2px 7px; text-shadow: none; }
 </style>
 </head>
 <body>
@@ -144,6 +145,8 @@ const DIL = {
         wellDone: ["Ben fatto!", "Brillante!", "Super!", "Incredibile!"], added: "Immagine aggiunta all'album!", tut1: "Scorri sulle lettere per trovare le parole", tut2: "Ogni parola svela una parte dell'immagine nascosta",
         tut3: "Le parole possono essere anche in diagonale", tut4: "Attenzione! Ora le parole possono essere al contrario", noCoins: "Monete insufficienti", newPic: "Nuova immagine!" }
 };
+const ZOR_AD = {"en": "HARD", "tr": "ZOR", "es": "DIFÍCIL", "pt": "DIFÍCIL", "de": "SCHWER", "fr": "DIFFICILE", "id": "SULIT", "it": "DIFFICILE"};
+const zorBolum = (n) => n >= 10 && n % 5 === 0;   // her 5 bölümde bir zor bölüm
 const DIL_ADLARI = { en: "English", tr: "Türkçe", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", id: "Bahasa Indonesia", it: "Italiano" };
 // dolgu harfleri için her dilin harf sıklığı (yaklaşık)
 const ALFABE = {
@@ -175,12 +178,13 @@ function harfle(k, dil) {
 
 /* ================== BÖLÜM ÜRETİCİ ================== */
 function bolumAyar(n) {
-  const N = n <= 3 ? 6 : n <= 10 ? 7 : n <= 20 ? 8 : n <= 40 ? 9 : 10;
-  const adet = Math.min(3 + Math.floor((n + 1) / 3), N <= 7 ? 6 : 8);
+  // test geri bildirimi ("çok kolay") üzerine: ızgara ve yönler daha erken zorlaşır
+  const N = n <= 2 ? 6 : n <= 6 ? 7 : n <= 12 ? 8 : n <= 24 ? 9 : 10;
+  const adet = Math.min(3 + Math.floor((n + 1) / 2), N <= 7 ? 6 : 8);
   const yonler = [[1, 0], [0, 1]];
-  if (n > 5) yonler.push([1, 1]);
-  if (n > 15) yonler.push([-1, 0], [0, -1]);
-  if (n > 30) yonler.push([1, -1], [-1, -1], [-1, 1]);
+  if (n > 3) yonler.push([1, 1]);
+  if (n > 8) yonler.push([-1, 0], [0, -1]);
+  if (n > 16) yonler.push([1, -1], [-1, -1], [-1, 1]);
   return { N, adet, yonler };
 }
 function bolumUret(n, dil) {
@@ -207,8 +211,9 @@ function bolumUret(n, dil) {
       if (!kondu) { tamam = false; break; }
     }
     if (!tamam) continue;
-    const alf = ALFABE[dil];
-    for (let y = 0; y < a.N; y++) for (let x = 0; x < a.N; x++) if (izgara[y][x] === null) izgara[y][x] = alf[Math.floor(r() * alf.length)];
+    // 6. bölümden sonra boşlukların yarısı aranan kelimelerin harfleriyle dolar: göz daha zor seçer
+    const alf = ALFABE[dil], tuzak = secim.flatMap((k) => harfle(k, dil));
+    for (let y = 0; y < a.N; y++) for (let x = 0; x < a.N; x++) if (izgara[y][x] === null) izgara[y][x] = n > 5 && r() < .5 ? tuzak[Math.floor(r() * tuzak.length)] : alf[Math.floor(r() * alf.length)];
     // kelime yanlışlıkla ikinci kez oluştuysa (dolgu harfleriyle) yeniden dene
     if (yerler.some((w) => kacKez(izgara, w.h, a.N) > 1)) continue;
     return { N: a.N, izgara, kelimeler: yerler, tema };
@@ -266,7 +271,7 @@ function bolumBaslat(n) {
   acikKaro = 0; karoAnim = new Array(144).fill(0); bitti = false; secim = null; ipucuHucre = null; renkOfset = n % RENKLER.length; parcacik = [];
   bol.kelimeler.forEach((w, i) => (w.renk = RENKLER[(i + renkOfset) % RENKLER.length]));
   oyunda = true; yerlesim(); kelimeListesi(); hudGuncelle();
-  const tut = { 1: T("tut1"), 2: T("tut2"), 6: T("tut3"), 16: T("tut4") };
+  const tut = { 1: T("tut1"), 2: T("tut2"), 4: T("tut3"), 9: T("tut4") };
   metinGoster(tut[n] || "", n === 1 ? 999 : 4);
 }
 
@@ -378,11 +383,11 @@ function dongu(s) {
 const $ = (id) => document.getElementById(id);
 const IPUCU_FIYAT = 25;
 function kelimeListesi() {
-  $("kelimeler").innerHTML = bol.kelimeler.slice().sort((a, b) => a.h.length - b.h.length).map((w) => `<span class="kelime ${w.bulundu ? "bulundu" : ""}" style="--r:${w.renk}">${w.h.join("")}</span>`).join("");
+  $("kelimeler").innerHTML = bol.kelimeler.slice().sort((a, b) => a.h.length - b.h.length).map((w) => `<span class="kelime ${w.bulundu ? "bulundu" : ""}" style="--r:${w.renk}">${zorBolum(kayit.seviye) && !w.bulundu ? w.h.map((x, i) => (i ? "•" : x)).join("") : w.h.join("")}</span>`).join("");
 }
 function secimGoster() { const e = $("secimMetin"); if (!secim || secim.hucreler.length < 2) { e.style.opacity = 0; return; } e.textContent = secim.hucreler.map(([x, y]) => bol.izgara[y][x]).join(""); e.style.opacity = 1; }
 function hudGuncelle() {
-  $("seviye").innerHTML = `<b>${T("level")} ${kayit.seviye}</b><span>${bol ? (bol.tema.ad[kayit.dil] || bol.tema.ad.en) : ""}</span>`;
+  $("seviye").innerHTML = `<b>${T("level")} ${kayit.seviye}${zorBolum(kayit.seviye) ? `<i class="zor" style="font-style:normal">${ZOR_AD[kayit.dil]}</i>` : ""}</b><span>${bol ? (bol.tema.ad[kayit.dil] || bol.tema.ad.en) : ""}</span>`;
   document.querySelectorAll(".paraSay").forEach((e) => (e.textContent = kayit.altin));
   $("ipucuRozet").innerHTML = kayit.ipucu > 0 ? kayit.ipucu : IPUCU_FIYAT + '<svg style="width:13px;height:13px"><use href="#altin"/></svg>';
 }
