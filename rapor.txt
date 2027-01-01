@@ -1,0 +1,28 @@
+cihaz sdk_gphone64_x86_64 14 Physical size: 1080x2340
+sürüm versionName=1.8 izinler ["android.permission.INTERNET","android.permission.VIBRATE","com.google.android.gms.permission.AD_ID"]
+Starting: Intent { cmp=tv.dukkan.wordmosaic/.MainActivity } Status: ok LaunchState: COLD Activity: tv.dukkan.wordmosaic/.MainActivity TotalTime: 4233 WaitTime: 4245 Complete 
+web alanı [0,136,1080,2274] ekran [393,778,2.75,"en","Chrome/113.0.5672.136"]
+banner yüksekliği 61px reklamın altında kalan düğme [] ödüllü hazır false
+ayarlarda reklamın altında kalan []
+diğerlerinde reklamın altında kalan []
+bağlantı açılınca topResumedActivity=ActivityRecord{b52be15 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+geri 1: açık pencere ["ayarOrtu","digerOrtu"]
+geri 2: açık pencere ["ayarOrtu","digerOrtu"]
+titreşim true
+titreşim kaydı ["createTime: 01-01 18:07:35.751, startTime: 01-01 18:07:35.755, endTime: 01-01 18:07:35.815, durationMs: 64, status: finished, effect: Mono{mEffect=Composed{segments=[Step{amplitude=1.0, frequencyHz=0."]
+YOK #albumGeri
+oyunda reklamın altında kalan []
+bölüm 10 reklamın altında kalan []
+bölüm 24 reklamın altında kalan []
+bölüm 45 reklamın altında kalan []
+erken bölümde 6
+üstte topResumedActivity=ActivityRecord{ab6c4e8 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}
+tam ekran açıldı topResumedActivity=ActivityRecord{ab6c4e8 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10} devam 1
+tam ekran kapandı 0
+devam sayısı 1
+sonraki [25,3]
+geri tuşu: ana ekran true
+çökme 0 0
+konsol []
+reklam hatası []
+süre 130132
