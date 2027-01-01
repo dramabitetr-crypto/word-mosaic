@@ -31,13 +31,13 @@
   #ipucuMetin { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--reklam) + var(--alt) + 86px); background: rgba(15,12,45,.8); padding: 10px 16px; border-radius: 14px; font-size: 16px; font-weight: 700; text-align: center; max-width: 88vw; pointer-events: none; transition: opacity .3s; z-index: 3; }
   #secimMetin { position: fixed; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 24px; letter-spacing: 3px; background: #fff; color: #3a2aa8; padding: 4px 14px; border-radius: 12px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 3; }
   .ekran { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; z-index: 5; } .ekran.acik { display: flex; }
-  #ana { justify-content: center; gap: 16px; background: radial-gradient(ellipse at 50% 30%, rgba(160,140,255,.25), rgba(0,0,0,.3)); }
+  #ana { padding-bottom: calc(var(--reklam) + var(--alt)); justify-content: center; gap: 16px; background: radial-gradient(ellipse at 50% 30%, rgba(160,140,255,.25), rgba(0,0,0,.3)); }
   #ana .ustsag { position: absolute; top: calc(var(--ust) + 12px); right: 12px; display: flex; gap: 10px; align-items: center; }
   #baslik h1 { margin: 0; text-align: center; font-size: 50px; line-height: .95; font-weight: 900; color: #fff; text-shadow: 0 4px 0 #5a45e8, 0 8px 18px rgba(0,0,0,.35); }
   #baslik h1 small { display: block; font-size: 34px; letter-spacing: 5px; color: #ffcf5a; text-shadow: 0 3px 0 #b44516; margin-top: 4px; }
   #anaC { width: 220px; height: 220px; }
   #oynaBtn { font-size: 26px; padding: 18px 46px; } #oynaBtn small { display: block; font-size: 14px; opacity: .9; font-weight: 700; }
-  .ortu { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(10,8,30,.6); z-index: 10; padding: 20px; }
+  .ortu { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(10,8,30,.6); z-index: 10; padding: 20px 20px calc(var(--reklam) + var(--alt) + 20px); }
   .ortu.acik { display: flex; animation: belir .25s; } @keyframes belir { from { opacity: 0; } }
   .kart { background: linear-gradient(#fbf9ff, #ece6ff); color: #2a2450; border-radius: 26px; padding: 22px 22px 22px; width: min(340px, 92vw); text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.45); animation: zipla .35s cubic-bezier(.2,1.6,.4,1); }
   @keyframes zipla { from { transform: scale(.6); } }
@@ -58,6 +58,8 @@
   select { font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 10px; border: 2px solid #ddd3ff; background: #fff; color: #2a2450; }
   #bildirim { position: fixed; top: calc(var(--ust) + 70px); left: 50%; transform: translateX(-50%); background: #fff; color: #5a45e8; font-weight: 800; padding: 10px 18px; border-radius: 14px; z-index: 20; opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; }
   .zor { display: inline-block; vertical-align: middle; margin-left: 6px; background: #d62839; color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .5px; border-radius: 8px; padding: 2px 7px; text-shadow: none; }
+  /* kısa ekranlı telefonlar: başlık para göstergesine binmesin */
+  @media (max-height: 660px) { #ana { padding-top: calc(var(--ust) + 56px); gap: 10px; } #anaC { height: 150px; width: auto; } #baslik h1 { font-size: 38px; } #baslik h1 small { font-size: 26px; } #oynaBtn { padding: 13px 40px; } }
 </style>
 </head>
 <body>
@@ -108,7 +110,15 @@
   <div class="ayar"><span data-t="vibration">Vibration</span><button class="anahtar" id="titAnahtar"></button></div>
   <div class="ayar"><span data-t="language">Words</span><select id="dilSec"></select></div>
   <button id="reklamTercih" hidden style="background:none;border:0;color:inherit;font:inherit;font-size:15px;text-decoration:underline;padding:8px;cursor:pointer"></button>
+  <button class="btn ikinci" id="digerBtn"></button>
   <button class="btn" id="ayarKapat" data-t="close">Close</button>
+</div></div>
+
+<!-- Diğer uygulamalarımız -->
+<div class="ortu" id="digerOrtu"><div class="kart" style="max-height:100%;overflow:auto">
+  <h2 id="digerBaslik" style="font-size:25px"></h2>
+  <div id="digerListe"></div>
+  <button class="btn" id="digerKapat" data-t="close">Close</button>
 </div></div>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -118,6 +128,7 @@
 
 <script src="veri.js"></script>
 <script src="reklam.js"></script>
+<script src="diger.js"></script>
 <script>
 "use strict";
 const DIL = {
@@ -148,6 +159,7 @@ const DIL = {
 };
 const ZOR_AD = {"en": "HARD", "tr": "ZOR", "es": "DIFÍCIL", "pt": "DIFÍCIL", "de": "SCHWER", "fr": "DIFFICILE", "id": "SULIT", "it": "DIFFICILE"};
 const REKLAM_TERCIH = {"en": "Ad preferences", "tr": "Reklam tercihleri", "es": "Preferencias de anuncios", "pt": "Preferências de anúncios", "de": "Werbeeinstellungen", "fr": "Préférences publicitaires", "id": "Preferensi iklan", "it": "Preferenze annunci"};
+const DIGER_AD = {"en": "More games", "tr": "Diğer uygulamalarımız", "es": "Más juegos", "pt": "Mais jogos", "de": "Weitere Spiele", "fr": "Autres jeux", "id": "Game lainnya", "it": "Altri giochi"};
 const zorBolum = (n) => n >= 10 && n % 5 === 0;   // her 5 bölümde bir zor bölüm
 const DIL_ADLARI = { en: "English", tr: "Türkçe", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", id: "Bahasa Indonesia", it: "Italiano" };
 // dolgu harfleri için her dilin harf sıklığı (yaklaşık)
@@ -433,8 +445,10 @@ $("ayarBtn").onclick = () => { SES.dokun(); ayarDoldur(); $("ayarOrtu").classLis
 $("ayarKapat").onclick = () => { SES.dokun(); $("ayarOrtu").classList.remove("acik"); };
 $("sesAnahtar").onclick = () => { kayit.ses = !kayit.ses; kaydet(); ayarDoldur(); SES.dokun(); };
 $("titAnahtar").onclick = () => { kayit.titresim = !kayit.titresim; kaydet(); ayarDoldur(); titret(30); };
-$("dilSec").onchange = (e) => { kayit.dil = e.target.value; kaydet(); dilUygula(); };
-function ayarDoldur() { const rt = $("reklamTercih"); rt.hidden = !(window.gizlilikSecenegi && window.gizlilikSecenegi.gerekli); rt.textContent = REKLAM_TERCIH[kayit.dil] || REKLAM_TERCIH.en; rt.onclick = () => window.gizlilikSecenegi.ac(); $("sesAnahtar").classList.toggle("acik", kayit.ses); $("titAnahtar").classList.toggle("acik", kayit.titresim); $("dilSec").innerHTML = Object.keys(DIL).map((k) => `<option value="${k}" ${k === kayit.dil ? "selected" : ""}>${DIL_ADLARI[k]}</option>`).join(""); }
+$("dilSec").onchange = (e) => { kayit.dil = e.target.value; kaydet(); dilUygula(); ayarDoldur(); };
+$("digerBtn").onclick = () => { SES.dokun(); $("digerBaslik").textContent = DIGER_AD[kayit.dil] || DIGER_AD.en; $("digerListe").innerHTML = window.digerUygulamalar("tv.dukkan.wordmosaic", kayit.dil); $("digerOrtu").classList.add("acik"); };
+$("digerKapat").onclick = () => { SES.dokun(); $("digerOrtu").classList.remove("acik"); };
+function ayarDoldur() { $("digerBtn").textContent = DIGER_AD[kayit.dil] || DIGER_AD.en; const rt = $("reklamTercih"); rt.hidden = !(window.gizlilikSecenegi && window.gizlilikSecenegi.gerekli); rt.textContent = REKLAM_TERCIH[kayit.dil] || REKLAM_TERCIH.en; rt.onclick = () => window.gizlilikSecenegi.ac(); $("sesAnahtar").classList.toggle("acik", kayit.ses); $("titAnahtar").classList.toggle("acik", kayit.titresim); $("dilSec").innerHTML = Object.keys(DIL).map((k) => `<option value="${k}" ${k === kayit.dil ? "selected" : ""}>${DIL_ADLARI[k]}</option>`).join(""); }
 function albumDoldur() {
   const acik = TEMALAR.filter((t) => kayit.album[t.id]).length; $("albumSayac").textContent = acik + " / " + TEMALAR.length; $("resimler").innerHTML = "";
   TEMALAR.forEach((t) => {
@@ -459,6 +473,7 @@ function anaCiz() {
 try {
   const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (App) App.addListener("backButton", () => {
+    if ($("digerOrtu").classList.contains("acik")) { $("digerOrtu").classList.remove("acik"); return; }
     const o = document.querySelector(".ortu.acik"); if (o && o.id === "ayarOrtu") { o.classList.remove("acik"); return; }
     if ($("ana").classList.contains("acik")) { App.exitApp(); return; }
     document.querySelectorAll(".ortu").forEach((x) => x.classList.remove("acik")); oyunda = false; ekranGoster("ana");

@@ -56,6 +56,9 @@ jobs:
           # Dikey ekranı "zorunlu donanım" yapma: yoksa Play bazı cihazları dışlar uyarısı verir
           sed -i '/<application/i\    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />' $M
           grep -q 'screen.portrait" android:required="false"' $M
+          # Titreşim izni: olmadan ayarlardaki "Titreşim" düğmesi Android'de işe yaramaz
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' $M
+          grep -q 'permission.VIBRATE' $M
 
       - name: AdMob uygulama kimliği
         run: |
