@@ -1,0 +1,55 @@
+name: Telefon denemesi
+on:
+  push:
+    branches: [gecici-test]
+permissions:
+  contents: write
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hızlandırma
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Uygulama ve araçlar
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 40); do gh release download v7 -R ${{ github.repository }} -p '*.apk' -O uygulama.apk && break; sleep 20; done; ls -la uygulama.apk
+          npm i --no-save playwright@1.49 2>&1 | tail -1
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { OYUN: word-mosaic, PAKET: tv.dukkan.wordmosaic }
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 3072M
+          disable-animations: false
+          emulator-boot-timeout: 420
+          script: |
+            adb install -g uygulama.apk
+            timeout 1200 node test.js || true
+      - name: Sonuçları geçici dala koy
+        if: always()
+        run: |
+          pip install -q pillow 2>/dev/null; mkdir -p cikti; cd cikti; python3 - <<'PY' || true
+          import glob,os
+          from PIL import Image
+          for f in glob.glob('*.png'):
+              try:
+                  m=Image.open(f).convert('RGB'); m.resize((480,int(480*m.height/m.width))).save(f[:-4]+'.jpg',quality=82)
+              except Exception as e: print(f,e)
+              os.remove(f)
+          PY
+          ls -la; touch logcat.txt
+          tail -c 300000 logcat.txt > l.txt; mv l.txt logcat.txt
+          git init -q . && git config user.name Claude && git config user.email noreply@anthropic.com && git checkout -q -b gecici-sonuc-${{ matrix.api }} && git add -A && git commit -q -m "Deneme sonucu"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git gecici-sonuc-${{ matrix.api }}
