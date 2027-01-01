@@ -107,6 +107,7 @@
   <div class="ayar"><span data-t="sound">Sound</span><button class="anahtar" id="sesAnahtar"></button></div>
   <div class="ayar"><span data-t="vibration">Vibration</span><button class="anahtar" id="titAnahtar"></button></div>
   <div class="ayar"><span data-t="language">Words</span><select id="dilSec"></select></div>
+  <button id="reklamTercih" hidden style="background:none;border:0;color:inherit;font:inherit;font-size:15px;text-decoration:underline;padding:8px;cursor:pointer"></button>
   <button class="btn" id="ayarKapat" data-t="close">Close</button>
 </div></div>
 
@@ -146,6 +147,7 @@ const DIL = {
         tut3: "Le parole possono essere anche in diagonale", tut4: "Attenzione! Ora le parole possono essere al contrario", noCoins: "Monete insufficienti", newPic: "Nuova immagine!" }
 };
 const ZOR_AD = {"en": "HARD", "tr": "ZOR", "es": "DIFÍCIL", "pt": "DIFÍCIL", "de": "SCHWER", "fr": "DIFFICILE", "id": "SULIT", "it": "DIFFICILE"};
+const REKLAM_TERCIH = {"en": "Ad preferences", "tr": "Reklam tercihleri", "es": "Preferencias de anuncios", "pt": "Preferências de anúncios", "de": "Werbeeinstellungen", "fr": "Préférences publicitaires", "id": "Preferensi iklan", "it": "Preferenze annunci"};
 const zorBolum = (n) => n >= 10 && n % 5 === 0;   // her 5 bölümde bir zor bölüm
 const DIL_ADLARI = { en: "English", tr: "Türkçe", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", id: "Bahasa Indonesia", it: "Italiano" };
 // dolgu harfleri için her dilin harf sıklığı (yaklaşık)
@@ -432,7 +434,7 @@ $("ayarKapat").onclick = () => { SES.dokun(); $("ayarOrtu").classList.remove("ac
 $("sesAnahtar").onclick = () => { kayit.ses = !kayit.ses; kaydet(); ayarDoldur(); SES.dokun(); };
 $("titAnahtar").onclick = () => { kayit.titresim = !kayit.titresim; kaydet(); ayarDoldur(); titret(30); };
 $("dilSec").onchange = (e) => { kayit.dil = e.target.value; kaydet(); dilUygula(); };
-function ayarDoldur() { $("sesAnahtar").classList.toggle("acik", kayit.ses); $("titAnahtar").classList.toggle("acik", kayit.titresim); $("dilSec").innerHTML = Object.keys(DIL).map((k) => `<option value="${k}" ${k === kayit.dil ? "selected" : ""}>${DIL_ADLARI[k]}</option>`).join(""); }
+function ayarDoldur() { const rt = $("reklamTercih"); rt.hidden = !(window.gizlilikSecenegi && window.gizlilikSecenegi.gerekli); rt.textContent = REKLAM_TERCIH[kayit.dil] || REKLAM_TERCIH.en; rt.onclick = () => window.gizlilikSecenegi.ac(); $("sesAnahtar").classList.toggle("acik", kayit.ses); $("titAnahtar").classList.toggle("acik", kayit.titresim); $("dilSec").innerHTML = Object.keys(DIL).map((k) => `<option value="${k}" ${k === kayit.dil ? "selected" : ""}>${DIL_ADLARI[k]}</option>`).join(""); }
 function albumDoldur() {
   const acik = TEMALAR.filter((t) => kayit.album[t.id]).length; $("albumSayac").textContent = acik + " / " + TEMALAR.length; $("resimler").innerHTML = "";
   TEMALAR.forEach((t) => {

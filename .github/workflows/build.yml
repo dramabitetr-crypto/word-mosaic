@@ -57,6 +57,32 @@ jobs:
           sed -i '/<application/i\    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />' $M
           grep -q 'screen.portrait" android:required="false"' $M
 
+      - name: AdMob uygulama kimliği
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5951496006096955~2129958289"/>\n    </application>#' $M
+          grep -n "APPLICATION_ID" $M
+
+      - name: Google Play Hizmetleri yenilenirken uygulama kapanmasın
+        run: |
+          # AndroidX'in emoji yazı tipi yükleyicisi uygulamayı Google Play Hizmetleri'ne bağlar; o hizmet kendini
+          # güncelleyince Android bu uygulamayı da kapatır. Ekran web görünümünde çizildiği için yükleyiciye gerek yok.
+          python3 - <<'PY'
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          if "xmlns:tools" not in s:
+              s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+          ek = """
+              <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+                  <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
+              </provider>
+          """
+          assert s.count("</application>") == 1
+          s = s.replace("</application>", ek + "    </application>")
+          open(p, "w").write(s)
+          PY
+          grep -q 'EmojiCompatInitializer" tools:node="remove"' android/app/src/main/AndroidManifest.xml
+
       - name: Android 16 (API 36) hedefi
         run: |
           V=android/variables.gradle
@@ -130,6 +156,7 @@ jobs:
         with:
           tag_name: v${{ github.run_number }}
           name: Sürüm ${{ github.run_number }}
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
           files: |
             WordMosaic-v${{ github.run_number }}.apk
             WordMosaic-v${{ github.run_number }}.aab
