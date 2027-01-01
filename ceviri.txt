@@ -1,0 +1,209 @@
+=== LANGUAGE: tr-TR ===
+[App name]
+Word Mosaic: Kelime Avı
+
+[Short description]
+Gizli kelimeleri bul, piksel resimleri ortaya çıkar! 8 dilde kelime avı.
+
+[Full description]
+Farklı bir kelime avı: bulduğun her kelime gizli bir piksel resmin parçasını açar!
+
+Listedeki kelimeleri bulmak için harflerin üstünde parmağını kaydır. Her kelime mozaiğin birkaç karesini daha açar. Hepsini bul, resmi tamamla ve albümüne ekle.
+
+NEDEN SEVECEKSİN
+• Klasik kelime avı, gizli resimlerle daha keyifli
+• 8 dilde oyna: Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca, Endonezce, İtalyanca
+• 10 eğlenceli tema: hayvanlar, meyveler, okyanus, mutfak, spor, hava durumu, uzay, bahçe, müzik ve seyahat
+• Resimleri albümünde biriktir
+• Yavaş yavaş zorlaşır: ilerleyen bölümlerde çapraz ve tersten kelimeler
+• Gerektiğinde ipucu
+• Her bölümden sonra zorunlu reklam yok
+• İnternetsiz oynanır
+• Başka bir dilde yeni kelimeler öğrenmek için güzel
+
+NASIL OYNANIR
+1. Üstteki kelime listesine bak.
+2. Kelimeyi işaretlemek için harflerin üstünde kaydır.
+3. Bütün kelimeleri bulup resmin tamamını aç.
+
+Rahatla, zihnini çalıştır ve albümünü doldur!
+
+=== LANGUAGE: es-419 ===
+[App name]
+Word Mosaic: sopa de letras
+
+[Short description]
+¡Encuentra palabras y descubre dibujos de píxeles! Sopa de letras, 8 idiomas.
+
+[Full description]
+Una sopa de letras diferente: ¡cada palabra que encuentras descubre parte de un dibujo de píxeles!
+
+Desliza el dedo sobre las letras para encontrar las palabras de la lista. Cada palabra abre más piezas del mosaico. Encuéntralas todas para completar el dibujo y guardarlo en tu álbum.
+
+POR QUÉ TE VA A GUSTAR
+• La sopa de letras clásica, con la recompensa de los dibujos ocultos
+• Juega en 8 idiomas: español, inglés, turco, portugués, alemán, francés, indonesio e italiano
+• 10 temas divertidos: animales, frutas, océano, cocina, deportes, clima, espacio, jardín, música y viajes
+• Colecciona dibujos en tu álbum
+• Se vuelve más difícil poco a poco: palabras en diagonal y al revés
+• Pistas cuando necesitas ayuda
+• Sin anuncios obligatorios después de cada nivel
+• Funciona sin internet
+• Ideal para aprender palabras en otro idioma
+
+CÓMO JUGAR
+1. Mira la lista de palabras de arriba.
+2. Desliza el dedo sobre las letras para marcar una palabra.
+3. Encuentra todas las palabras para ver el dibujo completo.
+
+¡Relájate, entrena tu mente y llena tu álbum!
+
+=== LANGUAGE: pt-BR ===
+[App name]
+Word Mosaic: caça-palavras
+
+[Short description]
+Ache palavras e revele imagens em pixels! Caça-palavras em 8 idiomas.
+
+[Full description]
+Um caça-palavras diferente: cada palavra encontrada revela parte de uma imagem em pixels!
+
+Deslize o dedo sobre as letras para achar as palavras da lista. Cada palavra abre mais peças do mosaico. Ache todas para completar a imagem e guardá-la no seu álbum.
+
+POR QUE VOCÊ VAI GOSTAR
+• O caça-palavras clássico, com a recompensa das imagens escondidas
+• Jogue em 8 idiomas: português, inglês, turco, espanhol, alemão, francês, indonésio e italiano
+• 10 temas divertidos: animais, frutas, oceano, cozinha, esportes, clima, espaço, jardim, música e viagem
+• Colecione imagens no seu álbum
+• Fica mais difícil aos poucos: palavras na diagonal e de trás para frente
+• Dicas quando você precisar de uma ajudinha
+• Sem anúncios obrigatórios depois de cada fase
+• Funciona sem internet
+• Ótimo para aprender palavras em outro idioma
+
+COMO JOGAR
+1. Veja a lista de palavras no topo.
+2. Deslize o dedo sobre as letras para marcar uma palavra.
+3. Ache todas as palavras para ver a imagem completa.
+
+Relaxe, treine a mente e encha o seu álbum!
+
+=== LANGUAGE: de-DE ===
+[App name]
+Word Mosaic: Wortsuche
+
+[Short description]
+Finde Wörter und enthülle Pixelbilder! Eine Wortsuche in 8 Sprachen.
+
+[Full description]
+Wortsuche mal anders: Jedes gefundene Wort enthüllt einen Teil eines versteckten Pixelbildes!
+
+Wische über die Buchstaben, um die Wörter aus der Liste zu finden. Jedes Wort deckt weitere Steine des Mosaiks auf. Finde alle, vervollständige das Bild und sammle es in deinem Album.
+
+DARUM WIRST DU ES MÖGEN
+• Klassische Wortsuche mit versteckten Bildern als Belohnung
+• In 8 Sprachen spielbar: Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch, Französisch, Indonesisch und Italienisch
+• 10 Themen: Tiere, Früchte, Ozean, Küche, Sport, Wetter, Weltraum, Garten, Musik und Reisen
+• Sammle Bilder in deinem Album
+• Wird nach und nach schwerer: später auch diagonale und rückwärts geschriebene Wörter
+• Tipps, wenn du Hilfe brauchst
+• Keine Zwangswerbung nach jedem Level
+• Ohne Internet spielbar
+• Gut, um Wörter in einer anderen Sprache zu lernen
+
+SO WIRD GESPIELT
+1. Sieh dir oben die Wortliste an.
+2. Wische über die Buchstaben, um ein Wort zu markieren.
+3. Finde alle Wörter und sieh das ganze Bild.
+
+Entspann dich, trainiere deinen Kopf und fülle dein Album!
+
+=== LANGUAGE: fr-FR ===
+[App name]
+Word Mosaic : mots mêlés
+
+[Short description]
+Trouvez les mots et révélez des images en pixels ! Mots mêlés en 8 langues.
+
+[Full description]
+Des mots mêlés pas comme les autres : chaque mot trouvé révèle une partie d'une image en pixels !
+
+Glissez le doigt sur les lettres pour trouver les mots de la liste. Chaque mot dévoile de nouvelles cases de la mosaïque. Trouvez-les tous pour compléter l'image et l'ajouter à votre album.
+
+POURQUOI VOUS ALLEZ AIMER
+• Les mots mêlés classiques, avec des images cachées en récompense
+• Jouez en 8 langues : français, anglais, turc, espagnol, portugais, allemand, indonésien et italien
+• 10 thèmes : animaux, fruits, océan, cuisine, sport, météo, espace, jardin, musique et voyage
+• Collectionnez les images dans votre album
+• La difficulté monte peu à peu : mots en diagonale et à l'envers
+• Des indices quand vous avez besoin d'aide
+• Pas de publicité imposée après chaque niveau
+• Jouable sans internet
+• Idéal pour apprendre des mots dans une autre langue
+
+COMMENT JOUER
+1. Regardez la liste de mots en haut.
+2. Glissez le doigt sur les lettres pour marquer un mot.
+3. Trouvez tous les mots pour voir l'image entière.
+
+Détendez-vous, faites travailler votre tête et remplissez votre album !
+
+=== LANGUAGE: id ===
+[App name]
+Word Mosaic: Cari Kata
+
+[Short description]
+Temukan kata dan buka gambar piksel! Cari kata dalam 8 bahasa.
+
+[Full description]
+Cari kata yang berbeda: setiap kata yang kamu temukan membuka bagian dari gambar piksel tersembunyi!
+
+Geser jari di atas huruf untuk menemukan kata dalam daftar. Setiap kata membuka lebih banyak kotak mozaik. Temukan semuanya untuk melengkapi gambar dan menyimpannya di albummu.
+
+KENAPA KAMU AKAN SUKA
+• Cari kata klasik, lebih seru dengan gambar tersembunyi
+• Main dalam 8 bahasa: Indonesia, Inggris, Turki, Spanyol, Portugis, Jerman, Prancis, dan Italia
+• 10 tema seru: hewan, buah, laut, dapur, olahraga, cuaca, luar angkasa, kebun, musik, dan perjalanan
+• Kumpulkan gambar di albummu
+• Makin lama makin menantang: kata diagonal dan terbalik
+• Ada petunjuk saat kamu butuh bantuan
+• Tidak ada iklan wajib setelah setiap level
+• Bisa dimainkan tanpa internet
+• Cocok untuk belajar kata baru dalam bahasa lain
+
+CARA BERMAIN
+1. Lihat daftar kata di bagian atas.
+2. Geser jari di atas huruf untuk menandai kata.
+3. Temukan semua kata untuk melihat gambar lengkapnya.
+
+Santai, latih otakmu, dan penuhi albummu!
+
+=== LANGUAGE: it-IT ===
+[App name]
+Word Mosaic: cerca parole
+
+[Short description]
+Trova le parole e scopri immagini in pixel! Cerca parole in 8 lingue.
+
+[Full description]
+Un cerca parole diverso dal solito: ogni parola trovata rivela una parte di un'immagine in pixel!
+
+Scorri il dito sulle lettere per trovare le parole della lista. Ogni parola scopre altre tessere del mosaico. Trovale tutte per completare l'immagine e aggiungerla al tuo album.
+
+PERCHÉ TI PIACERÀ
+• Il classico cerca parole, con immagini nascoste come premio
+• Gioca in 8 lingue: italiano, inglese, turco, spagnolo, portoghese, tedesco, francese e indonesiano
+• 10 temi: animali, frutta, oceano, cucina, sport, meteo, spazio, giardino, musica e viaggi
+• Colleziona immagini nel tuo album
+• Diventa più difficile poco a poco: parole in diagonale e al contrario
+• Suggerimenti quando ti serve un aiuto
+• Nessuna pubblicità obbligatoria dopo ogni livello
+• Si gioca senza internet
+• Ottimo per imparare parole in un'altra lingua
+
+COME SI GIOCA
+1. Guarda la lista di parole in alto.
+2. Scorri il dito sulle lettere per segnare una parola.
+3. Trova tutte le parole per vedere l'immagine intera.
+
+Rilassati, allena la mente e riempi il tuo album!
