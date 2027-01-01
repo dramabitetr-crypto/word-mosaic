@@ -22,7 +22,7 @@ jobs:
       - name: Uygulama ve araçlar
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          for i in $(seq 40); do gh release download v7 -R ${{ github.repository }} -p '*.apk' -O uygulama.apk && break; sleep 20; done; ls -la uygulama.apk
+          for i in $(seq 40); do gh release download v8 -R ${{ github.repository }} -p '*.apk' -O uygulama.apk && break; sleep 20; done; ls -la uygulama.apk
           npm i --no-save playwright@1.49 2>&1 | tail -1
       - uses: reactivecircus/android-emulator-runner@v2
         env: { OYUN: word-mosaic, PAKET: tv.dukkan.wordmosaic }

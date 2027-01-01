@@ -34,6 +34,8 @@ const kapat = async (ad) => {
   await dokun('#digerListe a'); await bekle(5000); yaz('bağlantı açılınca', ustte()); await cek('baglanti'); sh(`shell am start -n ${PKG}/.MainActivity`); await bekle(2500);
   sh('shell input keyevent 4'); await bekle(900); yaz('geri 1: açık pencere', await E(() => [...document.querySelectorAll('.ortu.acik')].map((x) => x.id))); sh('shell input keyevent 4'); await bekle(900); yaz('geri 2: açık pencere', await E(() => [...document.querySelectorAll('.ortu.acik')].map((x) => x.id)));
   yaz('titreşim', await E(() => navigator.vibrate(60))); await bekle(500); yaz('titreşim kaydı', (sh('shell dumpsys vibrator_manager').split('\n').filter((l) => l.includes(PKG)).slice(0, 2)).map((x) => x.trim().slice(0, 200)));
+  // koleksiyon / raf / albüm
+  const KB = { 'koi-escape': ['#koleksiyonBtn', '#koleksiyonGeri'], 'spice-bazaar': ['#rafBtn', '#rafGeri'], 'word-mosaic': ['#albumBtn', '#albumGeri'] }[OYUN]; await dokun(KB[0]); await bekle(1500); await cek('koleksiyon'); await dokun(KB[1]);
   // oyun
   await dokun('#oynaBtn'); await bekle(1500); await cek('bolum1'); yaz('oyunda reklamın altında kalan', await ustuste('#altbar .aracbtn'));
   for (const b of [10, 24, 45]) { await E((b) => { kayit.seviye = b; bolumBaslat(b); }, b); await bekle(1800); await cek('bolum' + b); yaz('bölüm', b, 'reklamın altında kalan', await ustuste('#altbar .aracbtn')); }
@@ -48,6 +50,7 @@ const kapat = async (ad) => {
   // tam ekran: ilk 6 bölümde çıkmamalı, sonra 4 bölümde bir
   yaz('erken bölümde', await E(() => { const g = Date.now; window.__g = g; Date.now = () => g() + 400000; window.__gecti = 0; kayit.seviye = 5; for (let i = 0; i < 6; i++) reklamGecis(() => __gecti++); return __gecti; })); await bekle(2500); yaz('üstte', ustte());
   await E(() => { kayit.seviye = 20; window.__gecti = 0; reklamGecis(() => __gecti++); }); await bekle(6000); yaz('tam ekran açıldı', ustte(), 'devam', await E(() => __gecti).catch((e) => 'okunamadı')); await cek('tam_ekran'); await bekle(6000); await kapat('tam ekran'); await bekle(1500); yaz('devam sayısı', await E(() => __gecti)); await cek('tam_ekran_sonrasi');
+  await E(() => { kayit.seviye = 24; bolumBaslat(24); }); await bekle(1200); await E(() => { kazan(); }); await bekle(2200); await cek('kazandi'); await dokun('#sonrakiBtn'); await bekle(1500); await cek('sonraki_bolum'); yaz('sonraki', await E(() => [kayit.seviye, document.querySelectorAll('.ortu.acik').length]));
   // arka plan, dönüş, geri tuşu, yeniden açılışta kayıt
   sh(`shell am start -n ${PKG}/.MainActivity`); await bekle(1500); sh('shell input keyevent 3'); await bekle(2500); sh(`shell am start -n ${PKG}/.MainActivity`); await bekle(2500); await cek('geri_donus');
   sh('shell input keyevent 4'); await bekle(900); yaz('geri tuşu: ana ekran', await E(() => document.querySelector('#ana').classList.contains('acik')));
